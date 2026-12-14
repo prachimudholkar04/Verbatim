@@ -19,6 +19,11 @@ _BARE_HEADING_RE = re.compile(r"^[^a-z]{2,80}$")
 # Common corporate-name suffixes that can land alone on a wrapped line and
 # must never be mistaken for a section heading.
 _CORPORATE_SUFFIX_RE = re.compile(r"^(LIMITED|PLC|LLP|LLC|LTD|INC|CORP)\.?$")
+# Signature / execution block lines go in their own "Execution" chunk
+# rather than being swept into whatever clause happened to be open last.
+_SIGNATURE_RE = re.compile(
+    r"^(Signed by|Signed as a deed|Executed as a deed|Yours faithfully|Note prepared by)\b"
+)
 
 
 def _normalize(line: str) -> str:
@@ -107,6 +112,12 @@ def chunk_pages(pages: list[dict]) -> list[dict]:
     is a pure heading echo -- it is merged into the neighbouring real
     chunk rather than kept as a near-empty chunk of its own.
 
+    Signature/execution lines (e.g. "Signed by ...", "Executed as a deed
+    by ...", "Yours faithfully", "Note prepared by ...") are collected into
+    their own chunk with clause="Execution" and section_title="Signatures",
+    rather than being swept into whichever real clause happened to be open
+    when the signature block starts.
+
     Returns a list of
     {chunk_id, doc_name, page_start, page_end, clause, section_title, text}.
     """
@@ -143,6 +154,15 @@ def chunk_pages(pages: list[dict]) -> list[dict]:
         for raw_line in page_dict["text"].splitlines():
             line = raw_line.strip()
             if not line or _is_boilerplate(line, boilerplate_norms):
+                continue
+
+            if _SIGNATURE_RE.match(line):
+                if open_clause is not None and open_clause.clause == "Execution":
+                    open_clause.add(line, page_num)
+                else:
+                    flush()
+                    open_clause = _OpenClause("Execution", "Signatures", page_num)
+                    open_clause.add(line, page_num)
                 continue
 
             m = _SCHEDULE_RE.match(line)

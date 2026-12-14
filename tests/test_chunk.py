@@ -53,7 +53,7 @@ def test_numbered_clauses_are_detected_in_order():
     assert clauses == [
         "1.1", "1.2", "2.1", "3.1", "4.1", "4.2", "4.3", "4.4",
         "5.1", "5.2", "6.1", "6.2", "7.1", "7.2", "7.3",
-        "8.1", "9.1", "9.2", "9.3", "10.1", "11.1",
+        "8.1", "9.1", "9.2", "9.3", "10.1", "11.1", "Execution",
     ]
 
 
@@ -184,3 +184,32 @@ def test_clause_spanning_a_page_break_records_both_pages():
     c = by_clause["9.1"]
     assert c["page_start"] == 2
     assert c["page_end"] == 3
+
+
+# --- Fix 4: signature/execution lines get their own chunk ----------------
+
+
+def test_signature_lines_are_split_into_their_own_execution_chunk():
+    for filename in ALL_PDFS:
+        chunks = _chunks_for(filename)
+        execution_chunks = [c for c in chunks if c["clause"] == "Execution"]
+        # Every sample document ends with exactly one signature block, so
+        # all of its lines must be collected into a single chunk.
+        assert len(execution_chunks) == 1, filename
+        c = execution_chunks[0]
+        assert c["section_title"] == "Signatures"
+        # None of the real substantive clauses should have had a
+        # signature line swept into their text.
+        for other in chunks:
+            if other is not c:
+                assert "Signed by" not in other["text"]
+                assert "Executed as a deed" not in other["text"]
+                assert "Yours faithfully" not in other["text"]
+                assert "Note prepared by" not in other["text"]
+
+
+def test_execution_chunk_collects_multiple_signature_lines():
+    chunks = _chunks_for("Master_Services_Agreement_Northbridge_Harwell.pdf")
+    execution = next(c for c in chunks if c["clause"] == "Execution")
+    assert "Signed by Amelia Thorne" in execution["text"]
+    assert "Signed by Rupert Vance" in execution["text"]
