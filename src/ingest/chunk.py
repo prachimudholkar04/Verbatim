@@ -110,7 +110,12 @@ def chunk_pages(pages: list[dict]) -> list[dict]:
     A bare top-level heading line with no body text before its first
     sub-clause (e.g. "1. DEFINITIONS" immediately followed by "1.1 ...")
     is a pure heading echo -- it is merged into the neighbouring real
-    chunk rather than kept as a near-empty chunk of its own.
+    chunk rather than kept as a near-empty chunk of its own. The merge
+    only affects "text" (used for citation/display); "retrieval_text"
+    always holds the clause's own sentence with no heading echo prepended,
+    since embedding/reranking on a passage led by a bare section-title
+    fragment (e.g. "CHARGES AND PAYMENT ...") measurably hurts cross-
+    encoder relevance scoring.
 
     Signature/execution lines (e.g. "Signed by ...", "Executed as a deed
     by ...", "Yours faithfully", "Note prepared by ...") are collected into
@@ -119,7 +124,8 @@ def chunk_pages(pages: list[dict]) -> list[dict]:
     when the signature block starts.
 
     Returns a list of
-    {chunk_id, doc_name, page_start, page_end, clause, section_title, text}.
+    {chunk_id, doc_name, page_start, page_end, clause, section_title, text,
+    retrieval_text}.
     """
     if not pages:
         return []
@@ -145,6 +151,11 @@ def chunk_pages(pages: list[dict]) -> list[dict]:
                         "clause": open_clause.clause,
                         "section_title": open_clause.section_title,
                         "text": text,
+                        # The clause's own text, never including a merged-in
+                        # heading echo. Retrieval (embedding/reranking) uses
+                        # this; "text" (used for citation/display) may have
+                        # a heading echo prepended by the merge below.
+                        "retrieval_text": text,
                     }
                 )
             open_clause = None

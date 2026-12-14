@@ -31,6 +31,7 @@ def test_every_chunk_has_required_fields():
             "clause",
             "section_title",
             "text",
+            "retrieval_text",
             "chunk_id",
         }
         assert c["text"].strip()
@@ -85,6 +86,25 @@ def test_no_bare_heading_echo_chunks_survive():
         for c in _chunks_for(filename):
             if c["clause"] and c["clause"].isdigit():
                 assert c["text"].strip() != (c["section_title"] or "").strip()
+
+
+def test_retrieval_text_excludes_merged_heading_echo():
+    # "text" (citation/display) may have a bare section heading merged
+    # onto the front (e.g. clause 5.1 starts "CHARGES AND PAYMENT ..."),
+    # but "retrieval_text" (embedding/reranking) must hold only the
+    # clause's own sentence -- a leading heading fragment measurably
+    # hurts cross-encoder relevance scoring.
+    chunks = _chunks_for("Master_Services_Agreement_Northbridge_Harwell.pdf")
+    by_clause = {c["clause"]: c for c in chunks}
+
+    c = by_clause["5.1"]
+    assert c["text"].startswith("CHARGES AND PAYMENT ")
+    assert not c["retrieval_text"].startswith("CHARGES AND PAYMENT")
+    assert c["retrieval_text"].startswith("In consideration of the Services")
+
+    # For a chunk that was never part of a merge, the two fields match.
+    c = by_clause["5.2"]
+    assert c["text"] == c["retrieval_text"]
 
 
 def test_clause_numbers_are_not_duplicated_within_a_section():
