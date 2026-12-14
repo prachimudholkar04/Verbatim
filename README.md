@@ -1,4 +1,4 @@
-# Legal RAG
+# Verbatim-Legal RAG
 
 A question-answering assistant over a solicitor's documents (contracts, case files). It answers **only** from the documents it's given, and says "I couldn't find this in the provided documents" when the answer isn't there. It never guesses, never falls back on general legal knowledge, and never shows an answer whose quotes it couldn't verify against the source text.
 
