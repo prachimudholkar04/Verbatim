@@ -46,6 +46,24 @@ class _Index:
 _index = _Index()
 
 
+def ensure_loaded() -> None:
+    """Load the index/models if not already loaded. Idempotent."""
+    _index.load()
+
+
+def get_chunks() -> list[dict]:
+    """Return the loaded chunks (e.g. for a UI to list indexed doc names)."""
+    ensure_loaded()
+    return _index.chunks
+
+
+def reset() -> None:
+    """Drop the cached index/models so the next call reloads from disk --
+    use after index.py has rebuilt the index files."""
+    global _index
+    _index = _Index()
+
+
 def _tokenize(text: str) -> list[str]:
     return _TOKEN_RE.findall(text.lower())
 
@@ -85,18 +103,19 @@ def _rerank_text(chunk: dict) -> str:
     return f"{section_title.title()}: {chunk['retrieval_text']}"
 
 
-def search(question: str, doc_filter: str | None = None) -> list[dict]:
+def search(question: str, doc_filter: str | list[str] | None = None) -> list[dict]:
     """Hybrid search over the indexed chunks.
 
     Retrieves config.TOP_K candidates from FAISS and config.TOP_K from
     BM25, fuses them with reciprocal rank fusion (k=60), optionally
-    restricts to doc_filter, and reranks the result with a cross-encoder.
+    restricts to doc_filter (a single doc name or a list of doc names),
+    and reranks the result with a cross-encoder.
 
     Returns up to config.RERANK_TOP_N chunks (each with an added
     "rerank_score" key), most relevant first. Does not apply
     config.RELEVANCE_THRESHOLD -- that's the caller's decision.
     """
-    _index.load()
+    ensure_loaded()
 
     faiss_ranked = _faiss_search(question, config.TOP_K)
     bm25_ranked = _bm25_search(question, config.TOP_K)
@@ -104,7 +123,8 @@ def search(question: str, doc_filter: str | None = None) -> list[dict]:
 
     candidates = [_index.chunks[i] for i in fused]
     if doc_filter is not None:
-        candidates = [c for c in candidates if c["doc_name"] == doc_filter]
+        allowed = {doc_filter} if isinstance(doc_filter, str) else set(doc_filter)
+        candidates = [c for c in candidates if c["doc_name"] in allowed]
     if not candidates:
         return []
 

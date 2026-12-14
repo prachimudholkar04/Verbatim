@@ -28,4 +28,4 @@ RERANKER_MODEL_NAME = "BAAI/bge-reranker-base"
 QUOTE_MATCH_THRESHOLD = 90
 
 # Generation
-MODEL_NAME = "claude-sonnet-5"
+MODEL_NAME = "claude-sonnet-5-5"

@@ -24,8 +24,15 @@ def _get_client() -> anthropic.Anthropic:
     return _client
 
 
-def _not_found(reason: str) -> dict:
-    return {"found": False, "answer": NOT_FOUND_ANSWER, "quotes": [], "verification_failed": False, "reason": reason}
+def _not_found(reason: str, excerpts: list[dict]) -> dict:
+    return {
+        "found": False,
+        "answer": NOT_FOUND_ANSWER,
+        "quotes": [],
+        "verification_failed": False,
+        "reason": reason,
+        "excerpts": excerpts,
+    }
 
 
 def _call_claude(question: str, chunks: list[dict]) -> str:
@@ -49,7 +56,7 @@ def _parse_json(text: str) -> dict | None:
         return None
 
 
-def answer(question: str, doc_filter: str | None = None) -> dict:
+def answer(question: str, doc_filter: str | list[str] | None = None) -> dict:
     """Answer `question` from the indexed documents.
 
     Retrieves candidates via src.retrieval.search.search(); if the top
@@ -59,15 +66,21 @@ def answer(question: str, doc_filter: str | None = None) -> dict:
     valid JSON. The parsed result is always passed through
     verify.verify_answer() before being returned -- an unverified answer
     is never returned.
+
+    The returned dict always carries an "excerpts" key: the chunks
+    search() retrieved (and, when the LLM was called, the exact chunks
+    sent to it) -- for UI transparency into what the model actually saw.
     """
     results = search(question, doc_filter=doc_filter)
     if not results or results[0]["rerank_score"] < config.RELEVANCE_THRESHOLD:
-        return _not_found("below_relevance_threshold")
+        return _not_found("below_relevance_threshold", results)
 
     parsed = _parse_json(_call_claude(question, results))
     if parsed is None:
         parsed = _parse_json(_call_claude(question, results))
     if parsed is None:
-        return _not_found("invalid_json_from_model")
+        return _not_found("invalid_json_from_model", results)
 
-    return verify_answer(parsed, results)
+    verified = verify_answer(parsed, results)
+    verified["excerpts"] = results
+    return verified
