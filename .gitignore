@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# --- Confidential / local only ---
+data/
+vectorstore/
+*.pdf
+!samples/*.pdf
+
+# PyCharm settings
+.idea/

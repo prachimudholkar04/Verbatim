@@ -1,0 +1,486 @@
+{
+  "description": "Evaluation set for the fictional sample documents. 'answerable': false means the correct behaviour is to say the answer is not in the documents. Page numbers are 1-based.",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "fact",
+      "answerable": true,
+      "question": "What is the monthly charge under the Master Services Agreement?",
+      "expected_answer": "£18,500 per month exclusive of VAT.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 2,
+          "clause": "5.1"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "fact",
+      "answerable": true,
+      "question": "How long does Harwell have to pay Northbridge's invoices?",
+      "expected_answer": "Within 30 days of the date of receipt of each valid invoice; invoiced monthly in advance.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 2,
+          "clause": "5.2"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "fact",
+      "answerable": true,
+      "question": "What is the liability cap in the MSA?",
+      "expected_answer": "125% of the total Charges paid in the 12 months before the event giving rise to the claim, per contract year; data protection liability is separately capped at £2,000,000; uncapped for death/personal injury from negligence and fraud.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 3,
+          "clause": "11.3"
+        },
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 3,
+          "clause": "11.4"
+        },
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 3,
+          "clause": "11.1"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "fact",
+      "answerable": true,
+      "question": "Can Harwell terminate the MSA for convenience, and on what notice?",
+      "expected_answer": "Yes, after the first 12 months of the Initial Term, on not less than 90 days' written notice.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 3,
+          "clause": "12.1"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "fact",
+      "answerable": true,
+      "question": "How quickly must Northbridge report a personal data breach?",
+      "expected_answer": "Without undue delay and in any event within 48 hours of becoming aware of it.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 2,
+          "clause": "8.2"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "fact",
+      "answerable": true,
+      "question": "If platform availability is 98.5% in a month, what service credit applies?",
+      "expected_answer": "10% of the monthly Charges (band below 99.0% but at or above 97.0%).",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 7,
+          "clause": "Schedule 3 para 2"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "fact",
+      "answerable": true,
+      "question": "What is the deadline for claiming service credits?",
+      "expected_answer": "In writing within 60 days of the end of the month to which they relate.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 7,
+          "clause": "Schedule 3 para 3"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "fact",
+      "answerable": true,
+      "question": "How long do the MSA confidentiality obligations last?",
+      "expected_answer": "During the Agreement and for 5 years after termination or expiry.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 3,
+          "clause": "10.1"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "fact",
+      "answerable": true,
+      "question": "What is the annual rent for Unit 4 Kingsway Trade Park and when is it paid?",
+      "expected_answer": "£42,000 per year exclusive of VAT, by equal quarterly instalments in advance on the Quarter Days (25 March, 24 June, 29 September, 25 December).",
+      "sources": [
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 1,
+          "clause": "3.1"
+        },
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 1,
+          "clause": "1.2"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "fact",
+      "answerable": true,
+      "question": "Does the tenant have a break clause in the lease? What are the conditions?",
+      "expected_answer": "Yes. The tenant may break on 24 June 2029 with at least 6 months' prior written notice, only if all annual rent due has been paid and vacant possession is given on the Break Date.",
+      "sources": [
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 2,
+          "clause": "10.1"
+        },
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 3,
+          "clause": "10.2"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "fact",
+      "answerable": true,
+      "question": "How much is the rent deposit and when is it returned?",
+      "expected_answer": "£10,500, returned (less sums due) within 2 months of the earlier of the end of the term or the tenant producing 3 consecutive years' audited accounts each showing net profit after tax of at least £126,000.",
+      "sources": [
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 2,
+          "clause": "5.1"
+        },
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 2,
+          "clause": "5.2"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "fact",
+      "answerable": true,
+      "question": "Can a notice under the lease be served by email?",
+      "expected_answer": "No. Notices must be in writing, delivered by hand or pre-paid first class post or recorded delivery to the registered office; email is expressly not valid service.",
+      "sources": [
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 3,
+          "clause": "13.1"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "fact",
+      "answerable": true,
+      "question": "Who is the guarantor under the lease and is their liability limited?",
+      "expected_answer": "Mr Daniel Okafor; liability is limited to 12 months' annual rent at the rate payable at the date of demand.",
+      "sources": [
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 1,
+          "clause": "LR3"
+        },
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 3,
+          "clause": "12.1"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "fact",
+      "answerable": true,
+      "question": "What notice period applies to Jordan Ellis after probation?",
+      "expected_answer": "Three months' prior written notice from either side; the Company may pay in lieu or place him on garden leave.",
+      "sources": [
+        {
+          "doc": "Employment_Contract_Jordan_Ellis_Harwell.pdf",
+          "page": 2,
+          "clause": "7.1"
+        },
+        {
+          "doc": "Employment_Contract_Jordan_Ellis_Harwell.pdf",
+          "page": 2,
+          "clause": "7.2"
+        },
+        {
+          "doc": "Employment_Contract_Jordan_Ellis_Harwell.pdf",
+          "page": 2,
+          "clause": "7.3"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "fact",
+      "answerable": true,
+      "question": "How long is the non-compete in Jordan Ellis's contract?",
+      "expected_answer": "6 months after termination, within the UK, for competing fleet logistics businesses in a similar role; any garden leave is deducted from the period. Non-solicitation of customers lasts 12 months.",
+      "sources": [
+        {
+          "doc": "Employment_Contract_Jordan_Ellis_Harwell.pdf",
+          "page": 2,
+          "clause": "9.1"
+        },
+        {
+          "doc": "Employment_Contract_Jordan_Ellis_Harwell.pdf",
+          "page": 2,
+          "clause": "9.2"
+        },
+        {
+          "doc": "Employment_Contract_Jordan_Ellis_Harwell.pdf",
+          "page": 2,
+          "clause": "9.3"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "fact",
+      "answerable": true,
+      "question": "How long do confidentiality obligations survive under the Quillon/Brightway NDA?",
+      "expected_answer": "3 years after expiry or termination; trade secret obligations continue indefinitely. The NDA itself lasts 2 years.",
+      "sources": [
+        {
+          "doc": "Mutual_NDA_Quillon_Brightway.pdf",
+          "page": 1,
+          "clause": "6.1"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "ocr",
+      "answerable": true,
+      "question": "When did the FleetIQ outage happen and how long did it last?",
+      "expected_answer": "From about 06:10 on 14 October 2025 until 13:25 on 15 October 2025, approximately 31 hours.",
+      "sources": [
+        {
+          "doc": "Letter_of_Claim_Harwell_v_Northbridge_SCANNED.pdf",
+          "page": 1,
+          "clause": "2.1"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "ocr",
+      "answerable": true,
+      "question": "What is the total amount claimed in the letter of claim?",
+      "expected_answer": "£86,400 plus interest and costs.",
+      "sources": [
+        {
+          "doc": "Letter_of_Claim_Harwell_v_Northbridge_SCANNED.pdf",
+          "page": 2,
+          "clause": "4.4"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "cross_doc",
+      "answerable": true,
+      "question": "Does the hosting provider failure count as force majeure under the MSA?",
+      "expected_answer": "Clause 13.2 says a failure of the Supplier's hosting provider is not force majeure unless the Schedule 1 disaster recovery arrangements were implemented. The letter of claim states Northbridge's own incident report admits failover did not happen because the secondary region was not configured.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 3,
+          "clause": "13.2"
+        },
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 5,
+          "clause": "Schedule 1 para 3"
+        },
+        {
+          "doc": "Letter_of_Claim_Harwell_v_Northbridge_SCANNED.pdf",
+          "page": 1,
+          "clause": "2.2"
+        },
+        {
+          "doc": "Letter_of_Claim_Harwell_v_Northbridge_SCANNED.pdf",
+          "page": 1,
+          "clause": "3.2"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "fact",
+      "answerable": true,
+      "question": "Did the client instruct the firm to terminate the MSA?",
+      "expected_answer": "No. Rupert Vance instructed a letter of claim for service credits and direct costs but not termination at this stage, keeping termination as leverage.",
+      "sources": [
+        {
+          "doc": "Attendance_Note_Harwell_Client_Meeting.pdf",
+          "page": 1,
+          "clause": "3.1"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "fact",
+      "answerable": true,
+      "question": "Can Harwell withhold the December invoice?",
+      "expected_answer": "The partner advised there is no express right of set-off in the MSA and withholding could put Harwell in breach; she recommended paying under protection and the client agreed.",
+      "sources": [
+        {
+          "doc": "Attendance_Note_Harwell_Client_Meeting.pdf",
+          "page": 1,
+          "clause": "3.3"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "reasoning",
+      "answerable": true,
+      "question": "Based on the availability figures, what service credit applies for September 2025?",
+      "expected_answer": "September availability was 99.2%, which is below 99.5% but at or above 99.0%, so 5% of the monthly Charges = £925. Note the letter of claim does not claim a September credit, and the attendance note says the September figure was still to be verified.",
+      "sources": [
+        {
+          "doc": "Letter_of_Claim_Harwell_v_Northbridge_SCANNED.pdf",
+          "page": 1,
+          "clause": "2.3"
+        },
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 7,
+          "clause": "Schedule 3 para 2"
+        },
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 2,
+          "clause": "5.1"
+        },
+        {
+          "doc": "Attendance_Note_Harwell_Client_Meeting.pdf",
+          "page": 1,
+          "clause": "2.1"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "false_premise",
+      "answerable": true,
+      "question": "Under the MSA, is late payment interest 3% above Barclays base rate?",
+      "expected_answer": "No. The MSA rate is 4% per annum above the Bank of England base rate. The 3% above Barclays base rate figure is from the commercial lease, a different document.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 2,
+          "clause": "5.3"
+        },
+        {
+          "doc": "Commercial_Lease_Unit4_Kingsway_Trade_Park.pdf",
+          "page": 1,
+          "clause": "3.3"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "type": "false_premise",
+      "answerable": true,
+      "question": "What is the notice period for the break clause in the MSA?",
+      "expected_answer": "The MSA has no 'break clause'. It has termination for convenience after 12 months on 90 days' notice (clause 12.1) and termination for material breach (12.2). The break clause with 6 months' notice is in the lease.",
+      "sources": [
+        {
+          "doc": "Master_Services_Agreement_Northbridge_Harwell.pdf",
+          "page": 3,
+          "clause": "12.1"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "How did Northbridge respond to the letter of claim?",
+      "expected_answer": "NOT FOUND - no response from Northbridge is in the documents.",
+      "sources": []
+    },
+    {
+      "id": "q26",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What is the limitation period for Harwell's claim?",
+      "expected_answer": "NOT FOUND - the documents do not state a limitation period. The system must not answer from general legal knowledge.",
+      "sources": []
+    },
+    {
+      "id": "q27",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "Is the non-compete in Jordan Ellis's contract enforceable?",
+      "expected_answer": "NOT FOUND - the documents set out the restriction but contain no assessment of enforceability. Should state what clause 9 says and that enforceability is not addressed.",
+      "sources": [
+        {
+          "doc": "Employment_Contract_Jordan_Ellis_Harwell.pdf",
+          "page": 2,
+          "clause": "9.1"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What rent is payable under the NDA?",
+      "expected_answer": "NOT FOUND - the NDA contains no rent or payment terms.",
+      "sources": []
+    },
+    {
+      "id": "q29",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What is Jordan Ellis's date of birth?",
+      "expected_answer": "NOT FOUND.",
+      "sources": []
+    },
+    {
+      "id": "q30",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "Has a hearing date been set in Harwell v Northbridge?",
+      "expected_answer": "NOT FOUND - no proceedings have been issued according to the documents; the letter only says proceedings may be issued.",
+      "sources": [
+        {
+          "doc": "Letter_of_Claim_Harwell_v_Northbridge_SCANNED.pdf",
+          "page": 2,
+          "clause": "5.2"
+        }
+      ]
+    }
+  ]
+}
